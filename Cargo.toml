@@ -1,0 +1,14 @@
+[package]
+name = "forward"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+if-addrs = "0.15.0"
+mdns-sd = { version = "0.21", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "macros", "net", "io-util", "signal", "time"] }
+toml = "1.2.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }

@@ -1,0 +1,22 @@
+[global]
+# Use "local" for the LAN IPv4 on port 80, "local:9090" to override the port,
+# or specify an IP and port such as "127.0.0.1:9090".
+bind = "local"
+mdns = ["api-forward.local", "staging-forward.local", "www-forward.local"]
+
+# All rules within a route must match. Routes with equal priority use file order.
+
+[[route]]
+target = "127.0.0.1:8000"
+rules = [{ hostname = { equals = "api-forward.local" } }]
+
+[[route]]
+target = "127.0.0.1:8001"
+rules = [
+    { hostname = { contains = "staging" } },
+    { hostname = { contains = "-forward.local" } },
+]
+
+[[route]]
+target = "127.0.0.1:8002"
+rules = [{ hostname = { contains = "-forward.local" } }]
